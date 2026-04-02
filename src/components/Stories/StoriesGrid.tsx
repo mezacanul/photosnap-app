@@ -1,21 +1,27 @@
 import StoryCard from "./StoryCard";
-import type { StoryProps } from "../../../types";
+import type { StoryProps } from "@/types";
+import { getImagesBaseURL } from "@/lib/image";
 
 export default function StoriesGrid({
-    items,
+  items,
+  common,
 }: {
-    items: StoryProps[];
+  items: StoryProps[];
+  common: any;
 }) {
-    return (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4">
-            {items.map((item: StoryProps) => (
-                <StoryCard
-                    key={item.image}
-                    image={item.image}
-                    title={item.title}
-                    author={item.author}
-                />
-            ))}
-        </div>
-    );
+  const imageBaseUrl = getImagesBaseURL();
+
+  return (
+    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4">
+      {items.map((item: StoryProps) => (
+        <StoryCard
+          key={item.image}
+          image={`${imageBaseUrl}/${item.image}`}
+          title={item.title}
+          author={item.author}
+          common={common}
+        />
+      ))}
+    </div>
+  );
 }

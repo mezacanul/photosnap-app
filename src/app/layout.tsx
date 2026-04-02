@@ -33,7 +33,7 @@ export default async function RootLayout({
     >
       <body className="min-h-full flex flex-col">
         <Header data={cmsData} />
-        {children}
+        <main>{children}</main>
         <Footer data={cmsData} />
         {/* <script
           type="application/ld+json"
