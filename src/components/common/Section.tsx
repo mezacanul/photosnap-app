@@ -8,7 +8,8 @@ interface SectionProps {
   title: string;
   description: string;
   button?: string;
-  image: string;
+  image: ResponsiveValues<string> | string;
+  isRespImage?: boolean;
   type?: "light" | "dark";
   height?: string;
   direction?: "left" | "right";
@@ -20,6 +21,7 @@ function Section({
   description,
   button = "",
   image,
+  isRespImage = false,
   type = "dark",
   height = "md:h-[75vh]",
   direction = "right",
@@ -39,6 +41,11 @@ function Section({
         cols as ResponsiveValues<string>
       )
     : (cols as string);
+  const imageValue = isRespImage
+    ? useResponsive<string>(
+        image as ResponsiveValues<string>
+      )
+    : (image as string);
   return (
     <div
       className={cns}
@@ -55,7 +62,7 @@ function Section({
             : "order-1 md:order-1"
         )}
         style={{
-          backgroundImage: `url(${image})`,
+          backgroundImage: `url(${imageValue})`,
           backgroundSize: "cover",
           backgroundPosition: "center",
         }}

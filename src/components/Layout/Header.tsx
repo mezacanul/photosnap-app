@@ -22,15 +22,19 @@ export default function Header({ data }: { data: any }) {
         />
       </Link>
 
-      <div className="hidden md:flex justify-around">
+      <div className="hidden md:grid grid-cols-3">
         {header.items.map((item: NavItem) => (
-          <Link
-            href={item.href}
+          <div
+            className="flex justify-center"
             key={item.title}
-            className="hover:font-bold transition-all duration-300"
           >
-            {item.title}
-          </Link>
+            <Link
+              href={item.href}
+              className="hover:font-bold transition-all duration-300"
+            >
+              {item.title}
+            </Link>
+          </div>
         ))}
       </div>
 

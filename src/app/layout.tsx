@@ -11,9 +11,9 @@ const Commissioner = DM_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "Next Template",
+  title: "Photosnap",
   description:
-    "A template for a Next.js project with Tailwind CSS, TypeScript and the App Router",
+    "Photosnap is a platform for sharing your photos with the world. It's a simple and easy to use platform for sharing your photos with the world.",
 };
 
 export default async function RootLayout({
